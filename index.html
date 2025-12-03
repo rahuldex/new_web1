@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Welcome, Umesh</title>
+  <meta name="description" content="A simple, elegant welcome page for Umesh." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#0f172a; /* slate-900 */
+      --bg2:#1e293b; /* slate-800 */
+      --accent:#22d3ee; /* cyan-400 */
+      --accent-2:#a78bfa; /* violet-400 */
+      --text:#e2e8f0; /* slate-200 */
+      --muted:#94a3b8; /* slate-400 */
+      --card:#0b1225;
+      --glass:rgba(255,255,255,.06);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,"Noto Sans","Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background: radial-gradient(1200px 800px at 80% -10%, rgba(34,211,238,.25), transparent 60%),
+                  radial-gradient(800px 600px at -10% 110%, rgba(167,139,250,.18), transparent 60%),
+                  linear-gradient(180deg, var(--bg1), var(--bg2));
+      display:grid; place-items:center;
+      padding:24px;
+    }
+    .container{
+      width:min(100%, 960px);
+      display:grid; gap:28px;
+      grid-template-columns: 1fr;
+      align-items:center;
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.08);
+      box-shadow: 0 10px 30px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.04);
+      border-radius:24px;
+      padding:32px;
+      position:relative;
+      overflow:hidden;
+      backdrop-filter: blur(8px);
+    }
+    .badge{
+      position:absolute; inset:auto 20px 20px auto; 
+      font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted);
+      background:rgba(148,163,184,.08); border:1px solid rgba(148,163,184,.25); padding:6px 10px; border-radius:999px;
+    }
+    .hero{ display:flex; flex-direction:column; align-items:center; text-align:center; gap:18px; }
+    .avatar{
+      width:96px; height:96px; border-radius:50%; display:grid; place-items:center; font-weight:700; font-size:40px;
+      color:#0b1225; background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 12px 40px rgba(34,211,238,.35);
+      border:3px solid rgba(255,255,255,.35);
+    }
+    h1{font-size:clamp(28px, 4vw, 44px); line-height:1.1; margin:0}
+    p.lead{margin:0; color:var(--muted); font-size:clamp(14px, 2.2vw, 18px)}
+    .actions{ display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin-top:10px }
+    .btn{
+      --ring: 0 0 0 0 rgba(34,211,238,.45);
+      appearance:none; border:none; cursor:pointer; border-radius:14px; padding:12px 18px; font-weight:600;
+      background:linear-gradient(135deg, var(--accent), var(--accent-2)); color:#0b1225; text-decoration:none;
+      transition:transform .15s ease, box-shadow .15s ease; box-shadow: 0 6px 20px rgba(34,211,238,.35);
+      display:inline-flex; align-items:center; gap:10px
+    }
+    .btn:hover{ transform: translateY(-1px); }
+    .btn:active{ transform: translateY(0); }
+    .btn.secondary{ background:transparent; color:var(--text); border:1px solid rgba(255,255,255,.12); box-shadow:none }
+
+    .grid{
+      display:grid; gap:16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+    .feature{
+      background:var(--glass); border:1px solid rgba(255,255,255,.08); border-radius:16px; padding:18px;
+    }
+    .feature h3{ margin:0 0 6px; font-size:18px }
+    .feature p{ margin:0; color:var(--muted); font-size:14px }
+
+    footer{ text-align:center; color:var(--muted); font-size:12px; margin-top:8px }
+
+    /* subtle float animation */
+    @keyframes floaty{0%{transform:translateY(0)}50%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+    .floaty{ animation: floaty 6s ease-in-out infinite }
+
+    /* mobile tweaks */
+    @media (max-width:520px){ .card{ padding:24px } }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="card">
+      <div class="badge">WELCOME PAGE</div>
+      <div class="hero">
+        <div class="avatar floaty" aria-hidden="true">U</div>
+        <h1>Welcome, <span style="background:linear-gradient(135deg,var(--accent),var(--accent-2)); -webkit-background-clip:text; background-clip:text; color:transparent">Umesh</span> 👋</h1>
+        <p class="lead">Glad to have you here. This is your sleek, single‑file welcome page—easy to host, easy to customize.</p>
+        <div class="actions">
+          <a class="btn" href="#getting-started">Get Started</a>
+          <a class="btn secondary" href="#contact">Contact</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="getting-started" class="card">
+      <h2 style="margin-top:0">Getting Started</h2>
+      <div class="grid">
+        <div class="feature">
+          <h3>Personalize</h3>
+          <p>Change the name, colors, and text directly in this HTML file. No frameworks needed.</p>
+        </div>
+        <div class="feature">
+          <h3>Host Anywhere</h3>
+          <p>Upload to any hosting: cPanel, GitHub Pages, Netlify, or serve locally.</p>
+        </div>
+        <div class="feature">
+          <h3>Responsive</h3>
+          <p>Looks great on phones, tablets, and desktops with clean typography.</p>
+        </div>
+        <div class="feature">
+          <h3>Lightweight</h3>
+          <p>Single file, inline CSS, Google Font. Fast to load and easy to maintain.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="card">
+      <h2 style="margin-top:0">Contact</h2>
+      <p class="lead">Add your links below so people can reach you quickly.</p>
+      <div class="grid">
+        <div class="feature"><h3>Email</h3><p><a href="mailto:umesh@example.com" style="color:var(--text)">umesh@example.com</a></p></div>
+        <div class="feature"><h3>Phone</h3><p><a href="tel:+911234567890" style="color:var(--text)">+91 12345 67890</a></p></div>
+        <div class="feature"><h3>LinkedIn</h3><p><a href="#" style="color:var(--text)">linkedin.com/in/umesh</a></p></div>
+        <div class="feature"><h3>Location</h3><p>Mumbai, India</p></div>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> Umesh — All rights reserved.
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
